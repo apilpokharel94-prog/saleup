@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL BAZAR | Buy & Sell</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body {
+    background:#f4f6fb;
+    color:#222;
+}
+
+header {
+    background:#142b52;
+    color:white;
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo {
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo span {color:#38bdf8;}
+
+nav a {
+    color:white;
+    text-decoration:none;
+    margin:10px;
+}
+
+.hero {
+    background:linear-gradient(120deg,#142b52,#2563eb);
+    color:white;
+    padding:60px 20px;
+    text-align:center;
+}
+
+.hero h1 {
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+.hero p {margin-bottom:25px;}
+
+.search {
+    max-width:600px;
+    margin:auto;
+    display:flex;
+}
+
+.search input {
+    flex:1;
+    padding:15px;
+    border:0;
+    border-radius:7px 0 0 7px;
+}
+
+.search button {
+    padding:15px 22px;
+    border:0;
+    background:#38bdf8;
+    cursor:pointer;
+    border-radius:0 7px 7px 0;
+}
+
+.container {
+    padding:35px 7%;
+}
+
+h2 {margin-bottom:22px;}
+
+.categories {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+    gap:13px;
+}
+
+.category {
+    background:white;
+    padding:20px 10px;
+    text-align:center;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 2px 8px #ddd;
+    transition:.2s;
+}
+
+.category:hover {
+    background:#dbeafe;
+    transform:translateY(-3px);
+}
+
+.category .emoji {
+    font-size:28px;
+    display:block;
+    margin-bottom:9px;
+}
+
+.products {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:20px;
+}
+
+.product {
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 2px 10px #ddd;
+}
+
+.product img {
+    width:100%;
+    height:190px;
+    object-fit:cover;
+}
+
+.product-info {padding:15px;}
+
+.product-info h3 {margin-bottom:8px;}
+
+.price {
+    color:#2563eb;
+    font-size:20px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.product-info button {
+    width:100%;
+    background:#142b52;
+    color:white;
+    border:0;
+    padding:11px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.sell {
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    margin-top:40px;
+    box-shadow:0 2px 10px #ddd;
+}
+
+.sell input,.sell select,.sell textarea {
+    width:100%;
+    padding:13px;
+    margin:9px 0;
+    border:1px solid #ccc;
+    border-radius:7px;
+}
+
+.sell textarea {
+    min-height:100px;
+    resize:vertical;
+}
+
+.sell button {
+    background:#2563eb;
+    color:white;
+    padding:14px 25px;
+    border:0;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+footer {
+    background:#142b52;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+
+@media(max-width:600px) {
+    header {justify-content:center;}
+    .hero h1 {font-size:27px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ALL <span>BAZAR</span></div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#sell">Sell Item</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Buy & Sell Everything</h1>
+    <p>Find Anything. Sell Everything.</p>
+
+    <div class="search">
+        <input id="searchInput"
+        placeholder="Search mobile, bike, car, watch...">
+        <button onclick="searchProducts()">Search</button>
+    </div>
+</section>
+
+<div class="container" id="categories">
+
+<h2>Explore All Categories</h2>
+
+<div class="categories">
+
+<div class="category" onclick="filterCategory('Mobiles')"><span class="emoji">📱</span>Mobiles</div>
+<div class="category" onclick="filterCategory('Laptops')"><span class="emoji">💻</span>Laptops</div>
+<div class="category" onclick="filterCategory('Bikes')"><span class="emoji">🏍️</span>Bikes</div>
+<div class="category" onclick="filterCategory('Scooters')"><span class="emoji">🛵</span>Scooters</div>
+<div class="category" onclick="filterCategory('Cars')"><span class="emoji">🚗</span>Cars</div>
+<div class="category" onclick="filterCategory('Bicycles')"><span class="emoji">🚲</span>Bicycles</div>
+<div class="category" onclick="filterCategory('Watches')"><span class="emoji">⌚</span>Watches</div>
+<div class="category" onclick="filterCategory('Wallets')"><span class="emoji">👛</span>Wallets</div>
+<div class="category" onclick="filterCategory('Clothes')"><span class="emoji">👕</span>Clothes</div>
+<div class="category" onclick="filterCategory('Shoes')"><span class="emoji">👟</span>Shoes</div>
+<div class="category" onclick="filterCategory('Furniture')"><span class="emoji">🛋️</span>Furniture</div>
+<div class="category" onclick="filterCategory('Electronics')"><span class="emoji">🎧</span>Electronics</div>
+<div class="category" onclick="filterCategory('Cameras')"><span class="emoji">📷</span>Cameras</div>
+<div class="category" onclick="filterCategory('Gaming')"><span class="emoji">🎮</span>Gaming Items</div>
+<div class="category" onclick="filterCategory('Books')"><span class="emoji">📚</span>Books</div>
+<div class="category" onclick="filterCategory('Sports')"><span class="emoji">⚽</span>Sports Items</div>
+<div class="category" onclick="filterCategory('Home Appliances')"><span class="emoji">🏠</span>Home Appliances</div>
+<div class="category" onclick="filterCategory('Musical Instruments')"><span class="emoji">🎸</span>Musical Instruments</div>
+<div class="category" onclick="filterCategory('Property')"><span class="emoji">🏡</span>Land & Houses</div>
+<div class="category" onclick="filterCategory('Other')"><span class="emoji">📦</span>Other Items</div>
+
+</div>
+
+<h2 id="products" style="margin-top:45px;">Latest Products</h2>
+
+<div class="products" id="productList"></div>
+
+<section class="sell" id="sell">
+
+<h2>Sell Your Product</h2>
+<p>Fill in the details to list your item.</p>
+
+<form id="sellForm">
+
+<input type="text" id="name"
+placeholder="Product Name" required>
+
+<select id="category" required>
+<option value="">Select Product Category</option>
+<option>Mobiles</option>
+<option>Laptops</option>
+<option>Bikes</option>
+<option>Scooters</option>
+<option>Cars</option>
+<option>Bicycles</option>
+<option>Watches</option>
+<option>Wallets</option>
+<option>Clothes</option>
+<option>Shoes</option>
+<option>Furniture</option>
+<option>Electronics</option>
+<option>Cameras</option>
+<option>Gaming</option>
+<option>Books</option>
+<option>Sports</option>
+<option>Home Appliances</option>
+<option>Musical Instruments</option>
+<option>Property</option>
+<option>Other</option>
+</select>
+
+<input type="number" id="price"
+placeholder="Price in NPR (Rs.)" min="1" required>
+
+<select id="condition" required>
+<option value="">Select Condition</option>
+<option>Brand New</option>
+<option>Like New</option>
+<option>Excellent</option>
+<option>Good</option>
+<option>Used</option>
+</select>
+
+<input type="text" id="location"
+placeholder="Your Location (e.g. Butwal)" required>
+
+<input type="text" id="contact"
+placeholder="Contact Number" required>
+
+<textarea id="description"
+placeholder="Write Product Description..." required></textarea>
+
+<label>Upload Product Photo</label>
+<input type="file" id="photo"
+accept="image/*" required>
+
+<button type="submit">+ Post Your Product</button>
+
+</form>
+</section>
+</div>
+
+<footer>
+<h2>ALL BAZAR</h2>
+<p>Buy Smart. Sell Easy.</p>
+<p>© 2026 ALL BAZAR. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let products = [];
+
+function showProducts(items = products) {
+    const list = document.getElementById("productList");
+    list.innerHTML = "";
+
+    if(items.length === 0) {
+        list.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    items.forEach((p) => {
+        list.innerHTML += `
+        <div class="product">
+            <img src="${p.image}" alt="${p.name}">
+            <div class="product-info">
+                <h3>${p.name}</h3>
+                <p>${p.category}</p>
+                <p class="price">Rs. ${p.price}</p>
+                <p>${p.condition}</p>
+                <p>📍 ${p.location}</p>
+                <button onclick="alert('Seller Contact: ${p.contact}')">
+                Contact Seller
+                </button>
+            </div>
+        </div>`;
+    });
+}
+
+function filterCategory(category) {
+    const filtered = products.filter(
+        p => p.category === category
+    );
+    showProducts(filtered);
+    document.getElementById("products").scrollIntoView();
+}
+
+function searchProducts() {
+    const query = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filtered = products.filter(p =>
+        (p.name + " " + p.category + " " + p.location)
+        .toLowerCase().includes(query)
+    );
+
+    showProducts(filtered);
+    document.getElementById("products").scrollIntoView();
+}
+
+document.getElementById("sellForm").addEventListener("submit",
+function(e) {
+    e.preventDefault();
+
+    const file = document.getElementById("photo").files[0];
+
+    if(!file || !file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    if(file.size > 3 * 1024 * 1024) {
+        alert("Please select an image smaller than 3 MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+        const product = {
+            name: document.getElementById("name").value,
+            category: document.getElementById("category").value,
+            price: document.getElementById("price").value,
+            condition: document.getElementById("condition").value,
+            location: document.getElementById("location").value,
+            contact: document.getElementById("contact").value,
+            image: reader.result
+        };
+
+        products.unshift(product);
+        showProducts();
+
+        alert("Product added successfully!");
+
+        document.getElementById("sellForm").reset();
+        document.getElementById("products").scrollIntoView();
+    };
+
+    reader.readAsDataURL(file);
+});
+
+showProducts();
+
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
